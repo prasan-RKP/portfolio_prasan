@@ -2,10 +2,10 @@ import axios from "axios";
 
 export const axiosInstance = axios.create({
   //for production
-  //baseURL: 'http://localhost:3008/auth',
+  baseURL: 'https://portfolio-backend-h9uy.onrender.com/auth',
 
   //for all and global
-  baseURL: "https://prasan.onrender.com/auth",
+  //baseURL: "https://prasan.onrender.com/auth",
   withCredentials: false,
 });
 
