@@ -7,37 +7,45 @@ export const useAuthStore = create((set, get) => ({
   isUploading: true,
 
   addReview: async (data) => {
-    //console.log("🔥 addReview called with:", data);
-    set({ isUploading: true });
+  set({ isUploading: true });
 
-    try {
-      const res = await axiosInstance.post("/fetch-review", data);
-      set({ reviewData: res.data });
-       //toast.success("Thank you for your message!");
-    } catch (error) {
-      if (error?.response?.data?.msg) {
-        toast.error(error.response.data.msg);
-      } else {
-        toast.error("Something Went Wrong ☹️");
-      }
-
-      throw error;
-    } finally {
-      set({ isUploading: false });
-    }
-  },
-
-  fetchReview: async () => {
   try {
-    const res = await axiosInstance.get("/fetch-review");
-    set({ reviewData: res.data });
+    const res = await axiosInstance.post("/submit-review", data);
+
+    // ✅ Append new review to existing list instead of overwriting it
+    set((state) => ({
+      reviewData: Array.isArray(state.reviewData)
+        ? [...state.reviewData, res.data]
+        : [res.data],
+    }));
+
   } catch (error) {
     if (error?.response?.data?.msg) {
-      console.log(error.response.data.msg);
+      toast.error(error.response.data.msg);
     } else {
-      toast.error("Failed to fetch reviews.");
+      toast.error("Something Went Wrong ☹️");
     }
+    throw error;
+  } finally {
+    set({ isUploading: false });
   }
-}
+},
 
+  isFetchingReview: false,
+  fetchReview: async () => {
+    set({ isFetchingReview: true });
+    try {
+      const res = await axiosInstance.get("/fetch-review");
+      set({ reviewData: res.data });
+    } catch (error) {
+      if (error?.response?.data?.msg) {
+        console.log(error.response.data.msg);
+      } else {
+        console.log("Failed to fetch reviews.");
+      }
+    }
+    finally{
+      set({ isFetchingReview: false });
+    }
+  },
 }));

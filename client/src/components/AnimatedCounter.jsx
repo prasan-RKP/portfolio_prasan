@@ -42,14 +42,14 @@ const AnimatedCounter = () => {
     <div
       id="counter"
       ref={counterRef}
-      className="padding-x-lg xl:mt-0 mt-32 bg-gradient-to-b from-black via-zinc-900 to-black py-20 rounded-xl shadow-2xl shadow-zinc-800"
+      className="padding-x-lg xl:mt-0 mt-4 bg-gradient-to-b from-black via-zinc-900 to-black py-13 rounded-xl shadow-2xl shadow-zinc-800"
     >
       <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {counterItems.map((item, index) => (
           <div
             key={index}
             ref={(el) => el && (countersRef.current[index] = el)}
-            className="bg-zinc-800 hover:bg-zinc-700 transition-colors duration-300 rounded-3xl p-10 flex flex-col justify-center items-center group relative overflow-hidden shadow-md shadow-zinc-700 border border-zinc-700 hover:border-cyan-400"
+            className="bg-zinc-800 hover:bg-zinc-700 transition-colors duration-300 rounded-3xl p-8 flex flex-col justify-center items-center group relative overflow-hidden shadow-md shadow-zinc-700 border border-zinc-700 hover:border-cyan-400"
           >
             <div className="absolute inset-0 opacity-10 blur-2xl bg-gradient-to-r from-cyan-400 via-pink-500 to-yellow-400 z-0 animate-pulse"></div>
             <div className="counter-number relative z-10 text-white text-5xl font-extrabold mb-2 tracking-wide group-hover:scale-110 transition-transform duration-300">

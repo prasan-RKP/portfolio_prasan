@@ -39,7 +39,7 @@ const GlowCard = ({ card, index, children }) => {
         ))}
       </div>
       <div className="mb-5">
-        <p className="text-white-5 text-2xl my-bunny">{card.review}</p>
+        <p className="text-white-5 text-2xl my-bunny">{card?.review}</p>
       </div>
       {children}
     </div>

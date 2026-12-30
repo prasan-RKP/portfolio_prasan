@@ -222,7 +222,7 @@ const AddFeedbackButton = ({ onClick }) => {
           ref={particlesRef}
           className="absolute inset-0 pointer-events-none"
         >
-                      {[...Array(6)].map((_, i) => (
+          {[...Array(6)].map((_, i) => (
             <div
               key={i}
               className="absolute w-1 h-1 rounded-full opacity-0 scale-0"
@@ -269,10 +269,10 @@ const AddFeedbackButton = ({ onClick }) => {
           }}
         >
           {/* Animated background overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent -translate-x-full transition-transform duration-1000" 
-               style={{
-                 transform: isHovered ? "translateX(100%)" : "translateX(-100%)",
-               }} />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent -translate-x-full transition-transform duration-1000"
+            style={{
+              transform: isHovered ? "translateX(100%)" : "translateX(-100%)",
+            }} />
 
           {/* Button content */}
           <div className="relative flex items-center gap-2">
@@ -320,12 +320,12 @@ const AddFeedbackButton = ({ onClick }) => {
               ease: "easeInOut",
             }}
           />
-          
+
           {/* Pulse border effect */}
           <motion.div
             className="absolute inset-0 rounded-xl border-2 border-cyan-400/50"
             initial={{ opacity: 0, scale: 1 }}
-            animate={{ 
+            animate={{
               opacity: isHovered ? [0, 0.6, 0] : 0,
               scale: isHovered ? [1, 1.05, 1] : 1
             }}
@@ -354,7 +354,7 @@ const ReadMoreButton = ({ onClick, showMore, count }) => {
       whileTap={{ scale: 0.95 }}
       className="relative overflow-hidden px-6 py-3 rounded-lg font-semibold text-white bg-slate-800 border border-slate-600 transition-all duration-300 group"
       style={{
-        boxShadow: isHovered 
+        boxShadow: isHovered
           ? "0 0 20px rgba(6, 182, 212, 0.6), 0 0 40px rgba(14, 165, 233, 0.4), inset 0 0 20px rgba(6, 182, 212, 0.1)"
           : "0 4px 15px rgba(0, 0, 0, 0.2)",
       }}
@@ -366,12 +366,12 @@ const ReadMoreButton = ({ onClick, showMore, count }) => {
         animate={{ opacity: isHovered ? 1 : 0 }}
         transition={{ duration: 0.3 }}
       />
-      
+
       {/* Animated border glow */}
       <motion.div
         className="absolute inset-0 rounded-lg"
         style={{
-          background: isHovered 
+          background: isHovered
             ? "linear-gradient(45deg, transparent, rgba(6, 182, 212, 0.3), transparent)"
             : "transparent",
           backgroundSize: "200% 200%",
@@ -385,13 +385,13 @@ const ReadMoreButton = ({ onClick, showMore, count }) => {
           ease: "linear",
         }}
       />
-      
+
       <div className="relative flex items-center gap-2">
         <span className={isHovered ? "text-cyan-300" : "text-slate-300"}>
           {showMore ? "Show Less" : `Read More (${count} more)`}
         </span>
         <motion.span
-          animate={{ 
+          animate={{
             rotate: showMore ? 180 : 0,
             color: isHovered ? "#67e8f9" : "#cbd5e1"
           }}
@@ -400,12 +400,12 @@ const ReadMoreButton = ({ onClick, showMore, count }) => {
           ↓
         </motion.span>
       </div>
-      
+
       {/* Pulse effect on hover */}
       <motion.div
         className="absolute inset-0 bg-cyan-400/10 rounded-lg"
         initial={{ scale: 0, opacity: 0 }}
-        animate={{ 
+        animate={{
           scale: isHovered ? [0, 1.2, 0] : 0,
           opacity: isHovered ? [0, 0.3, 0] : 0
         }}
@@ -420,31 +420,22 @@ const ReadMoreButton = ({ onClick, showMore, count }) => {
 };
 
 const Testimonials = () => {
-  const { fetchReview, reviewData } = useAuthStore();
+  const { fetchReview, reviewData, isFetchingReview } = useAuthStore();
   const [reviews, setReviews] = useState([]);
   const [showAllReviews, setShowAllReviews] = useState(false);
 
+  //console.log(reviews);
+
   useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        await fetchReview();
+    fetchReview();
+  }, []);
 
-        // 💡 Ensure reviewData is an array before setting
-        if (Array.isArray(reviewData)) {
-          setReviews(reviewData);
-        } else if (reviewData && typeof reviewData === "object") {
-          setReviews([reviewData]); // convert single object to array
-        } else {
-          setReviews([]);
-        }
-      } catch (error) {
-        console.error("Failed to fetch reviews:", error);
-        setReviews([]);
-      }
-    };
-
-    fetchReviews();
-  }, [fetchReview, reviewData]);
+  useEffect(() => {
+    // Update reviews when reviewData changes
+    if (Array.isArray(reviewData)) {
+      setReviews(reviewData);
+    }
+  }, [reviewData]);
 
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
@@ -454,24 +445,42 @@ const Testimonials = () => {
   };
 
   // Display logic for reviews
-  const displayedReviews = reviews.length > 6 && !showAllReviews 
-    ? reviews.slice(0, 6) 
+  const displayedReviews = reviews.length > 6 && !showAllReviews
+    ? reviews.slice(0, 6)
     : reviews;
 
   const remainingCount = reviews.length - 6;
-
-  
 
   return (
     <section id="testimonials" className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader
           title="Viewers Expression ❤️"
-          sub="⭐️ Feedback highlights"
+          sub="FeedBack highlights ⭐️"
         />
 
-        {/* Empty state */}
-        {!reviews || reviews.length === 0 ? (
+        {isFetchingReview ? (
+          // Loading skeleton
+          <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6 mt-16">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div key={i} className="animate-pulse">
+                <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700/50 h-32">
+                  <div className="flex items-start gap-3">
+                    <div className="w-12 h-12 bg-slate-700/50 rounded-full flex-shrink-0"></div>
+                    <div className="flex-1 space-y-3">
+                      <div className="h-4 bg-slate-700/50 rounded w-2/3"></div>
+                      <div className="space-y-2">
+                        <div className="h-3 bg-slate-700/50 rounded w-full"></div>
+                        <div className="h-3 bg-slate-700/50 rounded w-5/6"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : !reviews || reviews.length === 0 ? (
+          // Empty state
           <div className="text-center mt-16">
             <p className="text-lg text-white-50 mb-6">
               No reviews yet. Be the first to share your experience!
@@ -488,15 +497,8 @@ const Testimonials = () => {
                 <GlowCard card={review} index={index}>
                   <div className="flex items-center gap-3">
                     <div>
-                      <img
-                        src="/mern/man.png"
-                        alt="avatar"
-                        className="w-12 h-12 rounded-full"
-                      />
-                    </div>
-                    <div>
-                      <p className="font-bold">{review.name}</p>
-                      <p className="text-white-50">{review.message}</p>
+                      <p className="font-bold">{review?.name}</p>
+                      <p className="text-white-50">{review?.message}</p>
                     </div>
                   </div>
                 </GlowCard>
@@ -515,17 +517,16 @@ const Testimonials = () => {
 
             {/* Scrollable container with ALL reviews */}
             <div className="relative border border-slate-700/50 rounded-xl p-6 bg-gradient-to-br from-slate-900/95 to-slate-800/95 backdrop-blur-sm shadow-2xl">
-              <motion.div 
-                className={`${
-                  showAllReviews 
-                    ? 'max-h-[600px] overflow-y-auto' 
-                    : 'max-h-none overflow-hidden'
-                } pr-2 custom-scrollbar`}
+              <motion.div
+                className={`${showAllReviews
+                  ? 'max-h-[600px] overflow-y-auto'
+                  : 'max-h-none overflow-hidden'
+                  } pr-2 custom-scrollbar`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
+                <div className="grid lg:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-5">
                   {displayedReviews.map((review, index) => (
                     <motion.div
                       key={index}
@@ -536,15 +537,8 @@ const Testimonials = () => {
                       <GlowCard card={review} index={index}>
                         <div className="flex items-center gap-3">
                           <div>
-                            <img
-                              src="/mern/man.png"
-                              alt="avatar"
-                              className="w-12 h-12 rounded-full"
-                            />
-                          </div>
-                          <div>
-                            <p className="font-bold">{review.name}</p>
-                            <p className="text-white-50">{review.message}</p>
+                            <p className="font-bold">{review?.name}</p>
+                            <p className="text-white-50">{review?.message}</p>
                           </div>
                         </div>
                       </GlowCard>
@@ -577,7 +571,6 @@ const Testimonials = () => {
             {/* Read More/Less Button */}
             <div className="flex justify-center">
               <ReadMoreButton
-              
                 onClick={() => setShowAllReviews(!showAllReviews)}
                 showMore={showAllReviews}
                 count={remainingCount}
@@ -586,7 +579,7 @@ const Testimonials = () => {
           </div>
         ) : (
           // Regular grid for 3-6 reviews
-          <motion.div 
+          <motion.div
             className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6 mt-16"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -596,15 +589,8 @@ const Testimonials = () => {
               <GlowCard card={review} key={index} index={index}>
                 <div className="flex items-center gap-3">
                   <div>
-                    <img
-                     src="/mern/man.png"
-                      alt="avatar"
-                      className="w-12 h-12 rounded-full"
-                    />
-                  </div>
-                  <div>
-                    <p className="font-bold">{review.name}</p>
-                    <p className="text-white-50">{review.message}</p>
+                    <p className="font-bold">{review?.name}</p>
+                    <p className="text-white-50">{review?.message}</p>
                   </div>
                 </div>
               </GlowCard>

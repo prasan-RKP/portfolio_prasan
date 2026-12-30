@@ -22,28 +22,46 @@ const Contact = () => {
   // Validate input
   const validForm = () => {
     const { name, email, message } = form;
+
     if (!name.trim()) {
       toast.error("Please fill your name.");
       return false;
     }
+
     if (!email.trim()) {
       toast.error("Please fill your email address.");
       return false;
     }
+
     if (!email.includes("@") || !email.includes(".")) {
-      toast.error("Please enter a valid email addres.");
+      toast.error("Please enter a valid email address.");
       return false;
     }
-    if (!message.trim()) {
-      toast.error("Please drop you review..");
+
+    const trimmedMessage = message.trim();
+
+    if (!trimmedMessage) {
+      toast.error("Please drop your review.");
       return false;
     }
+
+    if (message.length > 200) {  // New check for max length
+      toast.error("Message cannot exceed 200 characters!");
+      return false;
+    }
+
     return true;
   };
 
   // Handle input change
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    if (name === "message" && value.length > 200) {
+      toast.error("Message cannot exceed 200 characters!");
+      return;
+    }
+
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -58,7 +76,7 @@ const Contact = () => {
       setForm({ name: "", email: "", message: "" }); // Reset form
       setIsUploading(true);
     } catch (err) {
-     // toast.error("Failed to submit your message. Try again.");
+      // toast.error("Failed to submit your message. Try again.");
     } finally {
       setLoading(false);
     }
@@ -128,19 +146,21 @@ const Contact = () => {
                       placeholder="Prompt Your Idea / Drop your Experience 🍕"
                       rows="4"
                     />
+                    <p className="text-sm text-right text-gray-500 mt-1">
+                      {form.message.length}/200
+                    </p>
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className={`${
-                      loading ? "opacity-50 cursor-not-allowed" : ""
-                    }`}
+                    className={`${loading ? "opacity-50 cursor-not-allowed" : ""
+                      }`}
                   >
                     <div className="cta-button group">
                       <div className="bg-circle" />
                       <p className="text my-straw text-base sm:text-lg">
-                        {loading ? "Sending..." : "Send Message"}
+                        {loading ? "Dropping..." : "Drop Review"}
                       </p>
                       <div className="arrow-wrapper">
                         <img src="/images/arrow-down.svg" alt="arrow" />

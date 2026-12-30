@@ -25,12 +25,18 @@ const NavBar = () => {
 
   return (
     <header className={`navbar ${scrolled ? "scrolled" : "not-scrolled"}`}>
-      <div className="inner flex items-center justify-between px-6 py-4">
+      {/* 
+        Adjusted padding: 
+        - Top: reduced on all screens (pt-2 sm:pt-3) 
+        - Bottom: kept as before (pb-3 sm:pb-4) 
+        This lifts the nav items upward on desktop.
+      */}
+      <div className="inner flex items-center justify-between px-4 sm:px-6 pt-2 sm:pt-3 pb-3 sm:pb-4">
 
-        {/* Tricolor Animated Name */}
+        {/* Tricolor Animated Name - smaller font on mobile */}
         <motion.a
           href="#hero"
-          className="logo cursor-pointer select-none text-2xl font-bold flex"
+          className="logo cursor-pointer select-none font-bold flex text-xl sm:text-2xl md:text-3xl"
           initial="hidden"
           animate="visible"
         >
@@ -70,7 +76,7 @@ const NavBar = () => {
           })}
         </motion.a>
 
-        {/* Navigation Links with Animated Hover */}
+        {/* Navigation Links (hidden on mobile, visible on desktop) */}
         <nav className="desktop my-chick">
           <ul className="flex gap-6 nav-hover-list">
             {navLinks.map(({ link, name }, index) => (
@@ -84,10 +90,10 @@ const NavBar = () => {
           </ul>
         </nav>
 
-        {/* Contact Button */}
+        {/* Contact Button - smaller padding & font on mobile */}
         <a href="#contact" className="contact-btn group">
           <motion.div
-            className="inner cursor-pointer px-6 py-3 rounded-lg bg-gray-800 text-white select-none"
+            className="inner cursor-pointer px-3 py-2 sm:px-6 sm:py-3 rounded-lg bg-gray-800 text-white select-none"
             whileHover={{
               scale: 1.05,
               boxShadow: `
@@ -106,7 +112,9 @@ const NavBar = () => {
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
           >
-            <span className="font-semibold tracking-wide my-mayan">Contact me</span>
+            <span className="font-semibold tracking-wide my-mayan text-sm sm:text-base">
+              Let’s connect
+            </span>
           </motion.div>
         </a>
       </div>

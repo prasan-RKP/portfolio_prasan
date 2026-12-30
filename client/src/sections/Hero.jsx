@@ -6,6 +6,7 @@ import { words } from "../constants";
 import HeroRightSide from "../components/models/hero_models/HeroRightSide";
 import "../stylesheets/myCustom.css";
 import ChaiButton from "../components/ChaiButton";
+import TitleHeader from "../components/TitleHeader";
 // Helper to wrap letters with colorful animation spans
 const wrapLetters = (text) =>
   text.split("").map((char, index) => {
@@ -99,7 +100,7 @@ const Hero = () => {
   }, []);
 
   return (
-   <section id="hero" className="relative overflow-hidden">
+    <section id="hero" className="relative overflow-hidden">
       {/* 🔥 Integrated background image on left side */}
       <div className="absolute top-0 left-0 z-10">
         <img src="/images/bg.png" alt="" />
@@ -111,7 +112,7 @@ const Hero = () => {
           <div className="flex flex-col gap-7">
             <div className="hero-text">
               <h1 className="anim-shaping">
-                Shaping
+                Transforming
                 <span className="slide">
                   <span className="wrapper">
                     {words.map((word, index) => (
@@ -130,30 +131,30 @@ const Hero = () => {
                   </span>
                 </span>
               </h1>
-              <h2 className="anim-projects">
+              <h2 className="anim-projects my-haloyen">
                 {wrapLetters("into Creative Builds")}
               </h2>
-              <h2 className="anim-results">
-                {wrapLetters("that Empower People")}
+              <h2 className="anim-results my-haloyen">
+                {wrapLetters("that Empower Community")}
               </h2>
             </div>
 
             <p className="text-white-50 relative z-10 pointer-events-none anim-paragraph">
-              Hi, I'm Adrian, a developer based in Croatia with a passion for
-              code.
+              I'm Prasan and passionate about transforming ideas into elegant,
+              functional  code.
             </p>
 
-            {/* FIXED: Mobile button container */}
-            <div className="flex flex-col gap-4 w-full">
+            {/* Mobile & Tablet Button Container */}
+            <div className="flex flex-col lg:flex-row gap-4 w-full lg:items-center">
               <Button
-                text="See My Work"
-                className="w-full max-w-xs h-12 my-straw"
+                text="Go to Work"
+                className="w-full lg:w-80 h-12 lg:h-16 my-straw text-center"
                 id="counter"
               />
-              {/* ADD ChaiButton for mobile too */}
+
               <ChaiButton
-                text="Buy a Chai @25"
-                className="w-full max-w-xs h-12 my-straw"
+                text="Buy a Chai @25/-"
+                className="w-full lg:w-80 h-12 lg:h-16 my-straw text-center"
                 id="mycounter"
               />
             </div>
@@ -169,11 +170,11 @@ const Hero = () => {
 
       {/* Desktop Layout - Keep existing code */}
       <div className="hero-layout hidden xl:flex">
-        <header className="flex flex-col justify-center w-full px-20">
+        <header className="flex flex-col mb-2.5 justify-center w-full px-20">
           <div className="flex flex-col gap-7">
             <div className="hero-text">
               <h1 className="anim-shaping">
-                Shaping
+                Transforming
                 <span className="slide">
                   <span className="wrapper">
                     {words.map((word, index) => (
@@ -192,22 +193,23 @@ const Hero = () => {
                   </span>
                 </span>
               </h1>
-              <h1 className="anim-projects">
+              {/* i want to increse the font weight */}
+              <h1 className="anim-projects my-haloyen ">
                 {wrapLetters("into Creative Builds")}
               </h1>
-              <h1 className="anim-results">
-                {wrapLetters("that Empower People")}
+              <h1 className="anim-results my-haloyen">
+                {wrapLetters("that Empower Community")}
               </h1>
             </div>
 
             <p className="text-white-50 text-xl relative z-10 pointer-events-none anim-paragraph">
               I'm Prasan and passionate about transforming ideas into elegant,
-              functional code.
+              functional  code.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-self-end gap-4 sm:gap-6">
               <Button
-                text="See My Work"
+                text="Go to Work"
                 className="w-80 h-16 my-straw"
                 id="counter"
               />
@@ -221,11 +223,19 @@ const Hero = () => {
         </header>
 
         <figure>
-          <div className="hero-3d-layout">
+          <div className="hero-3d-layout mt-8">
             <HeroRightSide />
           </div>
         </figure>
       </div>
+
+       <div className="mb-3 mt-12 md:mb-5">
+          <TitleHeader
+            title="Turning Learning Into Raw Results"
+            sub="Achievements Overview 💼"
+          />
+
+        </div>
 
       <AnimatedCounter />
     </section>
